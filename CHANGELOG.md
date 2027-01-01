@@ -2,6 +2,11 @@
 
 Skills in this repository are versioned independently. Notable updates are recorded here.
 
+## 2027-01-02
+- lonewolf-skill-manager 3.18.0：新增外部引擎原址与版本门（scripts/engine_source_check.py），开源/更新上传前必过；技能调用外部引擎须注明原始下载地址与实测版本。
+- lonewolf-web-frontend 1.8.2：Obscura/Kitesurf/ffmpeg/Blender 补原址与实测版本。
+- lonewolf-multimodal-craft 0.3.59：新增外部引擎登记表（Bob/ffmpeg/yt-dlp/Blender/HyperFrames 原址与版本）。
+
 ## 2026-12-29
 
 - lonewolf-netsec 2.4.0 — patch risk assessment (five separated dimensions, falsification per boundary, single-recommendation gate), independent fix verification, dependency-alert handling, pre-install third-party skill review, threat-model visualization rules, API error routing and credential gate.
