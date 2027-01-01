@@ -6,6 +6,7 @@ Skills in this repository are versioned independently. Notable updates are recor
 - lonewolf-skill-manager 3.18.0：新增外部引擎原址与版本门（scripts/engine_source_check.py），开源/更新上传前必过；技能调用外部引擎须注明原始下载地址与实测版本。
 - lonewolf-web-frontend 1.8.2：Obscura/Kitesurf/ffmpeg/Blender 补原址与实测版本。
 - lonewolf-multimodal-craft 0.3.59：新增外部引擎登记表（Bob/ffmpeg/yt-dlp/Blender/HyperFrames 原址与版本）。
+- 全部 12 技能升补丁版：新增环境自补全节，脱离本地路径独立运行，缺失引擎按登记原址自补。
 
 ## 2026-12-29
 
