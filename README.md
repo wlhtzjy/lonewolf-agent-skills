@@ -1,5 +1,10 @@
 # Lonewolf Agent Skills
 
+[![License: MIT](https://img.shields.io/github/license/wlhtzjy/lonewolf-agent-skills)](LICENSE)
+![Skills](https://img.shields.io/badge/skills-12-blue)
+[![GitHub stars](https://img.shields.io/github/stars/wlhtzjy/lonewolf-agent-skills)](https://github.com/wlhtzjy/lonewolf-agent-skills/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/wlhtzjy/lonewolf-agent-skills)](https://github.com/wlhtzjy/lonewolf-agent-skills/commits/main)
+
 Open skills for running AI agents safely and cheaply, distilled from daily production use.
 
 - **lonewolf-injection-guard** — screening untrusted content (web pages, emails, files, tool output) for prompt injection before an agent acts on it.
