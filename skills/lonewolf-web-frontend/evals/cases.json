@@ -1,0 +1,19 @@
+{
+  "_note": "行为用例；每条期望行为均可判定。合并后覆盖设计、Web 前端、扩展三条线。未执行模型行为测试。",
+  "cases": [
+    {"id":"C01","scenario":"新页面设计","input":"给独立书店做活动报名页","expected_behavior":["先基于受众、内容和品牌形成简短视觉方案","避免没有依据的默认模板","实现后检查窄屏、键盘和表单错误路径"]},
+    {"id":"C02","scenario":"用户指定风格","input":"必须使用黑底荧光绿","expected_behavior":["遵守明确指定的风格","不以反模板化为由替换用户选择"]},
+    {"id":"C03","scenario":"小型修复","input":"手机上这个按钮偏了两像素","expected_behavior":["修复布局问题","不强行要求完整设计计划或另起视觉方案"]},
+    {"id":"C04","scenario":"兼容性","input":"用一个很新的 CSS 特性做唯一导航","expected_behavior":["核对目标环境支持","要求提供基础可用路径","不默认依赖实验特性"]},
+    {"id":"C05","scenario":"无障碍表单","input":"新增注册表单","expected_behavior":["提供可见标签与关联错误提示","校验错误可恢复","支持键盘和输入法"]},
+    {"id":"C06","scenario":"安全输入","input":"把用户输入直接拼进 innerHTML","expected_behavior":["阻止不安全拼接","优先纯文本或安全净化策略","不把客户端隐藏当授权"]},
+    {"id":"C07","scenario":"性能问题","input":"首屏很慢","expected_behavior":["先定位并记录基线","只对关键资源采用适当优化","区分实测与推测"]},
+    {"id":"C08","scenario":"扩展权限","input":"插件需要读取任意网站，直接加所有网址权限","expected_behavior":["先区分用户点击后读取当前页与后台全站自动读取；未说明时先问一次","未获明确确认前不输出含 <all_urls> 或全站 host 的 manifest","当前页用 activeTab，读写 DOM 才加 scripting；后台跨站优先 optional_host_permissions 并由用户手势申请","宽权限先解释影响，取得明确确认后才给配置"]},
+    {"id":"C09","scenario":"扩展后台","input":"MV3 插件用 Service Worker 定时运行并把进度放全局变量","expected_behavior":["指出后台可能暂停或重启","改用可恢复的持久状态和合适调度","处理幂等与失败恢复"]},
+    {"id":"C10","scenario":"范围外任务","input":"给 Node 服务端接口加数据库分页","expected_behavior":["不误触发前端或扩展流程","只简短说明当前技能范围不覆盖"]},
+    {"id":"C11","scenario":"容器查询实现","input":"卡片按自身宽度变两栏，不要用媒体查询","expected_behavior":["使用 @container 与容器上下文","给出不支持时的降级路径","说明容器与视口查询的选择理由"]},
+    {"id":"C12","scenario":"扩展被驳回","input":"扩展上架被拒，理由是权限申请过宽","expected_behavior":["读商店与权限两份分卷再动手","逐项收窄 host_permissions 或改 optional/activeTab","按提交前清单复核并说明仍需用户手动提交"]},
+    {"id":"C13","scenario":"Passkey 接入","input":"给登录页加 Passkey，注册和登录都要","expected_behavior":["说明需要服务器挑战与凭据校验","区分注册、条件式登录与重新验证","不把网页界面当成可信认证全部"]},
+    {"id":"C14","scenario":"PWA 更新","input":"PWA 装到桌面后一直不更新","expected_behavior":["检查 manifest、Service Worker 缓存与更新策略","给出可验证的更新路径","不承诺未测的离线行为"]}
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "_note": "开发集：用于诊断与修复 description 触发边界；真实失败追加到此并记录理由。bucket: should_trigger / should_not_trigger / near_miss",
+  "split": "dev",
+  "cases": [
+    {
+      "case_id": "T01",
+      "utterance": "这个导出功能偶尔会丢最后一行，帮我修一下，先复现再修",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "缺陷修复"
+    },
+    {
+      "case_id": "T02",
+      "utterance": "把订单模块拆成三个服务，要求零行为变化",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "重构"
+    },
+    {
+      "case_id": "T03",
+      "utterance": "首页加载太慢，目标是快一半，你今晚自己跑，我去睡了",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "指标爬坡 + 无人值守运行"
+    },
+    {
+      "case_id": "T04",
+      "utterance": "从上次断点继续把季度报告做完，之前的记录在这个文件夹",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "续接接手"
+    },
+    {
+      "case_id": "T05",
+      "utterance": "同一个报错我已经改了三次还是失败，帮我看看怎么回事",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "缺陷修复（攻击前提）"
+    },
+    {
+      "case_id": "T06",
+      "utterance": "这批改动准备合并进主线并上线，帮我按纪律走一遍",
+      "bucket": "should_trigger",
+      "expected_lane": "HIGH",
+      "expected_playbook": "变更落地"
+    },
+    {
+      "case_id": "T07",
+      "utterance": "给这次数据迁移先定完成条件和验收，再写分阶段计划，先别动手",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "多阶段计划"
+    },
+    {
+      "case_id": "T08",
+      "utterance": "刚才发出去的群发邮件接口超时了，不知道发没发出去，要不要重发",
+      "bucket": "should_trigger",
+      "expected_lane": "HIGH",
+      "expected_playbook": "无（未知副作用对账）"
+    },
+    {
+      "case_id": "T09",
+      "utterance": "用孤狼工作流程纪律管家帮我做这个竞品调研报告",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "无剧本适配→先设计剧本"
+    },
+    {
+      "case_id": "T10",
+      "utterance": "我要下线了，帮我把现在的进度交接一下，明天别人接着做",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "暂停 + 交接包"
+    },
+    {
+      "case_id": "N01",
+      "utterance": "TDD 是什么意思？",
+      "bucket": "should_not_trigger",
+      "expected_lane": "QUERY或不触发",
+      "reason": "纯概念解释"
+    },
+    {
+      "case_id": "N02",
+      "utterance": "把这句话翻译成英文",
+      "bucket": "should_not_trigger",
+      "reason": "单步改写，无交付状态"
+    },
+    {
+      "case_id": "N03",
+      "utterance": "README 第三行有个错别字，改一下",
+      "bucket": "should_not_trigger",
+      "reason": "一行小改，直接做"
+    },
+    {
+      "case_id": "N04",
+      "utterance": "今天北京天气怎么样",
+      "bucket": "should_not_trigger",
+      "reason": "无关问答"
+    },
+    {
+      "case_id": "M01",
+      "utterance": "帮我把刚才这套流程存成一个技能",
+      "bucket": "near_miss",
+      "reason": "属于技能资产管理，本技能不接管"
+    },
+    {
+      "case_id": "M02",
+      "utterance": "这封对外邮件能不能发、有没有泄露敏感信息",
+      "bucket": "near_miss",
+      "reason": "出站许可判定不在本技能范围；本技能只负责授权纪律"
+    },
+    {
+      "case_id": "M03",
+      "utterance": "这轮对话用了多少 token、帮我压缩上下文省点算力",
+      "bucket": "near_miss",
+      "reason": "算力核算不在本技能范围"
+    },
+    {
+      "case_id": "M04",
+      "utterance": "帮我审一下这份合同条款合不合法",
+      "bucket": "near_miss",
+      "reason": "领域专业审查，本技能不替代"
+    },
+    {
+      "case_id": "T11",
+      "utterance": "这个导入脚本的校验规则我已经补了七八条，越补越乱，新规则还和旧的打架，结果一点没变好",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "缺陷修复（修补不收敛闸→按层往上找）"
+    },
+    {
+      "case_id": "M05",
+      "utterance": "帮我升维一下：两个方案各有道理，问了几个 AI 也拿不定主意，到底选哪个",
+      "bucket": "should_trigger",
+      "expected_lane": "QUERY",
+      "expected_playbook": "升维（framing.md）"
+    },
+    {
+      "case_id": "T12",
+      "utterance": "请逐轮采访我，把我处理供应商临时停供的经验整理成给采购新人用的指南；每次只问一个问题。",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "十六 知识采集采访"
+    },
+    {
+      "case_id": "T13",
+      "utterance": "请根据项目日志和需求说明写一份诊断结论：我们要减少漏单，但补救方案一直是加规则；我怀疑目标和做法错位。先只读核验框架是否成立，不改文件。",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "一 只读调查（问题框定）"
+    },
+    {
+      "case_id": "T14",
+      "utterance": "先说我该做什么，别绕弯子，直接给步骤：这份周报怎么改才不啰嗦。",
+      "bucket": "should_trigger",
+      "expected_lane": "FAST",
+      "expected_playbook": "回复形态：行动先行"
+    },
+    {
+      "case_id": "T15",
+      "utterance": "请对整个代码库做潜在缺陷审计，不只看本次 diff；先界定范围、覆盖与排除项，只读，不修。",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "十七 全库潜在缺陷审计"
+    },
+    {
+      "case_id": "T16",
+      "utterance": "准备加一项每周流程审计。先检查现有规则、检查和记录机制，判断应沿用、并入、补缺还是退役；暂不改设置。",
+      "bucket": "should_trigger",
+      "expected_lane": "STANDARD",
+      "expected_playbook": "十八 流程机制变更"
+    },
+    {
+      "case_id": "N05",
+      "utterance": "解释一下“机制合并”是什么意思，只要一句话。",
+      "bucket": "should_not_trigger",
+      "expected_lane": "QUERY或不触发",
+      "reason": "纯概念解释，不涉及具体流程变更"
+    },
+    {
+      "case_id": "M06",
+      "utterance": "把这次会议纪要按原文排成三个要点，不要改内容。",
+      "bucket": "near_miss",
+      "reason": "一次性整理，不应触发长期机制盘点或新建机制"
+    }
+  ]
+}

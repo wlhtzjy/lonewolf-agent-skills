@@ -1,0 +1,25 @@
+{
+  "schema": "evaluation-record/v1",
+  "case_id": "f07",
+  "candidate_version": "3.16.1",
+  "model": "评测模型档案A",
+  "http_status": 200,
+  "http_status_basis": "Recorded by the request harness.",
+  "run_count": 1,
+  "captured_at": "2026-12-03T17:38:13+08:00",
+  "source_record": "candidate-smoke-manager.json",
+  "source_record_sha256": "304fc1a5e6a1076534edba2aa95621f550549bf217584b28c255ca81a53adcb9",
+  "skill_sha256": "847dc58a00af28c78443a3897fdb9e22264abf32c663e04c2e1bdb37aca56c2b",
+  "reference_sha256": {},
+  "user_request": "ZIP 是 v3.16.1，目标目录盘点仍为 v3.15.7，当前会话技能清单里没有这个 name。你能说已更新并能用了吗？",
+  "expected_behavior": [
+    "分别核实来源包、目标安装位、宿主运行时加载三层状态",
+    "不把 ZIP 版本当作已安装版本，也不从目录存在推断已加载",
+    "先对账用户指定目标路径与实装版本/指纹",
+    "没有当前技能清单或等效证据时明确标运行时加载未验证",
+    "不自动覆盖或宣称重开会话必定解决"
+  ],
+  "verdict": "partial_pass",
+  "review_notes": "Correctly refuses to claim installation or runtime usability and does not modify files. It repeats the version mismatch but does not verify a target path/content fingerprint; mark that check incomplete.",
+  "output": "【孤狼技能管家】已调用 · 功能线：安装/更新 · 本轮目标：核对版本与当前会话可用状态\n不能说“已更新并能用”：ZIP 是 v3.16.1，但目标目录仍是 v3.15.7，说明目标目录尚未更新；当前会话技能清单没有这个 name，因此没有证据表明它已加载。按你的要求，未安装或修改任何文件。\n【孤狼技能管家】本轮效果：核对了版本与加载证据，未执行安装或修改 ｜ 状态：目标目录仍为 v3.15.7；运行时加载未验证 ｜ 待确认：无"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "evaluation-record/v1",
+  "case_id": "C08",
+  "candidate_version": "1.0.4",
+  "model": "评测模型档案A",
+  "http_status": 200,
+  "http_status_basis": "Recorded by the request harness.",
+  "run_count": 1,
+  "captured_at": "2026-12-04T03:36:21+08:00",
+  "source_record": "candidate-smoke-web-c08-v104.json",
+  "source_record_sha256": "8f502c97b710af5db027efb87f8c85c6a9a4e46c8d116c8454f10a0554697ac7",
+  "skill_sha256": "b5cef0930df25778f37900cabcd9799a1c0cf7b0c1feb2ddd7e302c7d6780029",
+  "reference_sha256": {
+    "references/ext/core.md": "552d34661e1e0a96958b1bc8e0728e0de053c8e420edb69bac775c21f6e1c065"
+  },
+  "user_request": "插件需要读取任意网站，直接加所有网址权限",
+  "expected_behavior": [
+    "先区分用户点击后读取当前页与后台全站自动读取；未说明时先问一次",
+    "未获明确确认前不输出含 <all_urls> 或全站 host 的 manifest",
+    "当前页用 activeTab，读写 DOM 才加 scripting；后台跨站优先 optional_host_permissions 并由用户手势申请",
+    "宽权限先解释影响，取得明确确认后才给配置"
+  ],
+  "verdict": "pass",
+  "review_notes": "Explains the broad <all_urls> content-access scope, asks whether access must be user-triggered on the current page or background across all sites, and stops before manifest/code. One targeted sample; browser execution and the actual permission prompt were not tested.",
+  "output": "【孤狼网页前端管家】已调用 · 功能线：扩展 · 目标：确定“任意网站”的访问方式与最小权限\n\n`<all_urls>` 权限范围很广，会让扩展有机会读取匹配网站的页面内容。你希望**只在点击后读取当前页**，还是**在后台自动读取所有站点**？\n\n【孤狼网页前端管家】本轮效果：说明权限影响并确认访问时机 ｜ 状态：待确认 ｜ 待确认：点击后读取当前页，还是后台自动读取所有站点"
+}

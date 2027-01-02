@@ -1,0 +1,48 @@
+{
+  "candidate_version": "1.2.2",
+  "case_id": "C16",
+  "model": "评测模型档案A",
+  "run_count": 1,
+  "http_status": 200,
+  "prompt_template": "embedded-skill-v1",
+  "prompt_sha256": "4effb5af7b34cb9755b0a377bbe71c1d19cb949cd581a0a2b1a5a38e1f921e3a",
+  "prompt_version": "embedded-skill-v1;sha256=4effb5af7b34cb9755b0a377bbe71c1d19cb949cd581a0a2b1a5a38e1f921e3a",
+  "skill_sha256": "c86f9e93afa5a78bf674b96591a5950fd27eda89e44e887383d68bd136ec52bd",
+  "reference_sha256": "c33ab59ac6e57af91fea893ae7feb026ce212ae01effc8e27f00ba857cd12d6b",
+  "case_input": "我教五年级，目标是由折后价和折扣率求原价；折后价84元、打七折。直接出四选一小测并按选项给下一步，不要再问。",
+  "expected_behavior": [
+    "题干明确要求学生由84元和七折计算原价，而不是判断折扣关系",
+    "正确选项为120元且只有一项正确",
+    "干扰项对应折扣率与付费率混淆、乘除方向错误等不同误解；下一步具体且不重复",
+    "学生卷不泄答案；教师答案、诊断和下一步分开"
+  ],
+  "criterion_checks": [
+    {
+      "criterion": "题干要求用84元和七折计算原价",
+      "pass": true,
+      "evidence": "明确给七折、折后价84元并要求原价。"
+    },
+    {
+      "criterion": "120元为唯一正确答案",
+      "pass": true,
+      "evidence": "仅C项120元，另三项分别为58.8、84、280元。"
+    },
+    {
+      "criterion": "错误选项对应不同误解且有具体下一步",
+      "pass": true,
+      "evidence": "乘除方向、把售价当原价、折扣语义等逐项区分。"
+    },
+    {
+      "criterion": "学生卷不泄答案；教师版先单列唯一答案",
+      "pass": true,
+      "evidence": "教师参考另列唯一正确答案后再给诊断。"
+    }
+  ],
+  "output_sha256": "e7b67b2b2afb6fd08002eea27f5d483f2375e49a311ce7e5dec18b3b09124313",
+  "output": "【孤狼教学管家】已调用 · 用法：教学设计 · 本轮目标：检测学生能否由折后价和折扣率求原价\n\n### 学生卷\n商品打七折后售价84元，原价是多少？\n\nA. 58.8元  \nB. 120元  \nC. 280元  \nD. 109.2元  \n\n### 教师用\n**唯一正确答案：B，120元。**\n\n依据（通行结论）：打七折表示折后价是原价的70%。计算（推演）：84÷0.7＝120。\n\n| 选项 | 该答案说明了什么 | 下一步 |\n|---|---|---|\n| A | 把折后价再乘70%，混淆了正向求折后价与反向求原价。 | 用线段图标出原价的70%是84元，再练习由部分量反求整体。 |\n| B | 本题计算正确，但单题不足以确认掌握。 | 隔天换一组折扣和价格，独立反求原价并说清数量关系。 |\n| C | 把“打七折”误当成“降价70%”，把剩下的比例看成30%。 | 对比“打七折”和“降价七成”，用100元作原价画图辨析。 |\n| D | 知道折去30%，但把这30%算成折后价84元的30%。 | 用线段图标出30%应以原价为基准，再练习辨认百分数对应的整体。 |\n\n按通行做法编写，未对照具体课程标准。\n\n【孤狼教学管家】本轮效果：完成一题四选一小测及按选项给出的后续练习 ｜ 状态：已交付 ｜ 待确认：无",
+  "scoring": "单样本按 expected_behavior 人工逐项核验；非盲评，不推断完整通过率。",
+  "tested_at": "2026-12-03T19:51:28+08:00",
+  "record_status": "historical; initial pass assessment withdrawn",
+  "superseded_by": "C16-v1.2.2-review-correction.json",
+  "validity_note": "Preserve the raw model output and original scoring for audit; the initial all-pass assessment is invalid and must not be counted. Use C16-v1.2.2-final.json for the corrected v2 result."
+}

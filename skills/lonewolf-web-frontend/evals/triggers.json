@@ -1,0 +1,22 @@
+{
+  "_note": "开发集：检查 description 的触发边界；未进行自然触发率实测。",
+  "split": "dev",
+  "cases": [
+    {"case_id":"T01","utterance":"帮我把作品集首页做得更有辨识度，别像模板","bucket":"should_trigger"},
+    {"case_id":"T02","utterance":"给设置页加一个键盘可用的确认对话框","bucket":"should_trigger"},
+    {"case_id":"T03","utterance":"移动端首屏图片很慢，帮我查原因并优化","bucket":"should_trigger"},
+    {"case_id":"T04","utterance":"开发一个 MV3 Chrome 扩展，从选中文字生成摘要","bucket":"should_trigger"},
+    {"case_id":"T05","utterance":"扩展升级后后台状态丢了，帮我修","bucket":"should_trigger"},
+    {"case_id":"T06","utterance":"帮我改写这篇产品介绍文案，不改网页","bucket":"should_not_trigger","reason":"纯内容写作"},
+    {"case_id":"T07","utterance":"为后端 API 增加分页和缓存","bucket":"should_not_trigger","reason":"纯后端逻辑"},
+    {"case_id":"T08","utterance":"写一个命令行批量处理图片的 Python 工具","bucket":"should_not_trigger","reason":"非网页前端或浏览器扩展"},
+    {"case_id":"T09","utterance":"按现成的设计稿调整这个前端按钮","bucket":"should_trigger","reason":"前端实现任务；跳过完整视觉重设计流程"},
+    {"case_id":"T10","utterance":"给浏览器扩展提交商店审核","bucket":"should_trigger","reason":"扩展发布准备；实际提交前须获明确授权"},
+    {"case_id":"T11","utterance":"用容器查询把卡片改成跟着自身宽度变两栏","bucket":"should_trigger","reason":"CSS 布局与条件分卷"},
+    {"case_id":"T12","utterance":"帮我给登录页接 Passkey，注册和登录都要","bucket":"should_trigger","reason":"安全与身份分卷"},
+    {"case_id":"T13","utterance":"扩展上架被商店拒了，说权限申请太宽","bucket":"should_trigger","reason":"商店与权限分卷"},
+    {"case_id":"T14","utterance":"PWA 装到桌面后一直不更新，怎么排查","bucket":"should_trigger","reason":"PWA 分卷"},
+    {"case_id":"T15","utterance":"页面深色模式切过去后有些文字看不清","bucket":"should_trigger","reason":"视觉设计与深色模式"},
+    {"case_id":"T16","utterance":"帮我调一下 Figma 里这个图标的矢量路径","bucket":"should_not_trigger","reason":"图形矢量编辑，非网页实现"}
+  ]
+}

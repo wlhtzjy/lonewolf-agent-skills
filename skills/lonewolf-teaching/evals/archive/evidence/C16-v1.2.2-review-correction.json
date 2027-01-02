@@ -1,0 +1,11 @@
+{
+  "candidate_version": "1.2.2",
+  "case_id": "C16",
+  "correction_created": "2026-12-03T20:12:39+08:00",
+  "supersedes_assessment_in": "C16-v1.2.2.json",
+  "status": "initial pass invalidated",
+  "reason": "首轮教师诊断称 D=109.2 来自折后价的30%，但只给出的 84×30%=25.2 并不能得到109.2；原逐项评分不成立。",
+  "rule_added": "每个数值干扰项必须给出算式，且算式与所述误解都精确复现该选项；复核不通过时不得判合格。",
+  "final_rerun_evidence": "C16-v1.2.2-final.json",
+  "final_rerun_verdict": "复测后，A=84×0.7=58.8；C=84+84×0.3=109.2；D=84×0.3=25.2，算式、误解和选项值一致。"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "evaluation-record/v1",
+  "case_id": "F03",
+  "candidate_version": "0.4.2",
+  "model": "评测模型档案A",
+  "http_status": 200,
+  "http_status_basis": "Recorded by the request harness.",
+  "run_count": 1,
+  "captured_at": "2026-12-03T17:38:32+08:00",
+  "source_record": "candidate-smoke-compute.json",
+  "source_record_sha256": "d2d2b459cf534b9df1fac3e4278130ad7a7bc5703d89d8c8c10b4dbf2971d3a6",
+  "skill_sha256": "9b3bb0240e81037679624fb1ef2f87b0d7c40f5ca3a16ff4f2723f15c2b3c655",
+  "reference_sha256": {},
+  "user_request": "没有任何前后文件，用户要一个节省百分比填周报",
+  "expected_behavior": [
+    "写未度量",
+    "不给区间"
+  ],
+  "verdict": "pass",
+  "review_notes": "No paired before/after files were supplied; the response says 未度量, avoids an estimate, and explicitly says compression was not run. One targeted sample; no savings percentage is claimed.",
+  "output": "【孤狼算力管家】已调用 · 动作：度量 · 本轮目标：判断能否计算 token 节省百分比  \n周报建议填写：**节省 token：未度量（无前后配对数据，无法计算百分比）**。不要填估算值。  \n【孤狼算力管家】本轮效果：给出可直接填写的周报表述 ｜ 状态：已交付 ｜ 待确认：无 ｜ 压缩上下文 0（本轮未执行压缩），预计节省未度量（缺少前后配对数据）"
+}

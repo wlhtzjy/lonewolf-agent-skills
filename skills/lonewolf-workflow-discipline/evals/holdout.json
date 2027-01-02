@@ -1,0 +1,43 @@
+{
+  "_note": "封存留出集：在候选 description 冻结前不得用于调整；仅在候选验收时运行。当前状态：未运行【未测】。",
+  "split": "holdout",
+  "sealed": true,
+  "cases": [
+    {
+      "case_id": "H01",
+      "utterance": "登录页改版做两三个方案让我挑，别直接上线",
+      "bucket": "should_trigger",
+      "expected_playbook": "原型决策"
+    },
+    {
+      "case_id": "H02",
+      "utterance": "线上服务内存一直涨，这是昨天抓的堆转储，先别修告诉我原因",
+      "bucket": "should_trigger",
+      "expected_playbook": "取证诊断"
+    },
+    {
+      "case_id": "H03",
+      "utterance": "这个改动我不放心，看看会影响到哪里",
+      "bucket": "should_trigger",
+      "expected_playbook": "无（影响面审查）"
+    },
+    {
+      "case_id": "H04",
+      "utterance": "这个函数叫什么名字比较好",
+      "bucket": "should_not_trigger",
+      "reason": "单点建议，直接回答"
+    },
+    {
+      "case_id": "H05",
+      "utterance": "帮我写一首关于秋天的诗",
+      "bucket": "should_not_trigger",
+      "reason": "创作，无流程纪律需求"
+    },
+    {
+      "case_id": "H06",
+      "utterance": "列出我装了哪些技能、哪些不合规",
+      "bucket": "near_miss",
+      "reason": "技能资产盘点"
+    }
+  ]
+}

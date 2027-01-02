@@ -1,0 +1,64 @@
+{
+  "_说明": "复制本文件到 EP/episode.json 后逐项替换。【】里的都是占位。先填 role_card（任意古人名字都能填，不用查角色库），再填 8 条 shots。beats 的时间段必须首尾相接，最后一段的结束秒数等于 duration。写完跑 python scripts/build_prompts.py EP。",
+  "_模式": "gates=[] 全自动；gates=[\"gag\",\"ref\",\"final\"] 关卡制（默认）；gates=[\"gag\",\"ref\",\"shots\"] 只出方案。可用关卡：gag/ref/shots/clips/final。",
+  "title": "【主角】的现代日常",
+  "slug": "my-episode",
+  "aspect": "4:3",
+  "gates": ["gag", "ref", "final"],
+  "auto": {
+    "retry": 2,
+    "concurrency": 2,
+    "budget_clips": 8
+  },
+  "role_card": {
+    "name": "【主角名，如 李白】",
+    "era": "【朝代，如 盛唐】",
+    "identity": "【身份，如 供奉翰林的诗人】",
+    "prop": "【一件能画出来的标志物，如 酒葫芦与长剑】",
+    "temper": "【写成行为习惯：遇到 X 就 Y，如 见月必停、见水必照】",
+    "job": "【现代职业，如 夜班网约车司机】",
+    "ending": "【传说级那一幕，如 醉后入水捉月】",
+    "anchors": "【时代锚点：发式/冠、衣形制与颜色、腰带与鞋，观众一眼认得出的东西】"
+  },
+  "protagonist": {
+    "name": "【同 role_card.name】",
+    "pronoun": "他",
+    "match": "【必须和参考图一致的部分：脸、发式、冠、衣领、主色、一件标志物】",
+    "image": "refs/protagonist.png",
+    "ref_prompt": "角色参考图：一位中国古代【朝代】【身份】，正面与四分之三侧面并排，纯浅米色背景，全身。【年龄、体型、肤色、脸型眉眼、发式与冠、衣服形制颜色、腰带与鞋、随身一件标志物】。原创长相，不像任何演员或真实人物。写实摄影，柔和自然光，画面干净，无文字。"
+  },
+  "shots": [
+    {
+      "id": "01",
+      "name": "【两个字】",
+      "gag": "【古代场景 + 现代物件：谁在哪里用什么东西】",
+      "contrast": "【同一画面里，谁在用古代的办法做同一件事】",
+      "result": "【一个看得见的变化】",
+      "camera": "【主要运镜，一句话】",
+      "duration": 6,
+      "file": "clips/01_【名字】.mp4",
+      "beats": [
+        { "t": "0–2", "text": "【机位 1 交代：机位在哪，镜头怎么动，谁做什么，结束时画面里有什么】" },
+        { "t": "2–4.5", "text": "【机位 2 高潮：现代物件真正用起来，动作写全身】" },
+        { "t": "4.5–6", "text": "【机位 3 结果：对照物的反应，或者一个具体的变化】" }
+      ]
+    }
+  ],
+  "order": ["01"],
+  "music": {
+    "file": "music/song.wav",
+    "title": "",
+    "bpm": null,
+    "in": null,
+    "drop_at": null,
+    "duck": 0.32,
+    "note": "bpm 用 scripts/beat_tool.py --bpm 测，或手动填。duck 是现场声压低后的音量（0.32 ≈ -10 dB）。没有歌就留空，自动出只有现场声的版本。"
+  },
+  "edit": {
+    "head_trim": 0.3,
+    "snap": "beat"
+  },
+  "log": [
+    { "step": 0, "note": "【每完成一步追加一条，中断后从这里续跑】" }
+  ]
+}

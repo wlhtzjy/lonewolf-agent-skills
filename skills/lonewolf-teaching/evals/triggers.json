@@ -1,0 +1,20 @@
+{
+  "_note": "开发集：诊断 description 触发边界；expected_mode 指期望用法（自学/教学设计/不触发）",
+  "split": "dev",
+  "cases": [
+    {"case_id": "T01", "utterance": "教我从零开始学吉他和弦", "bucket": "should_trigger", "expected_mode": "自学"},
+    {"case_id": "T02", "utterance": "我以为我懂了递归，你来考考我看是不是真懂", "bucket": "should_trigger", "expected_mode": "自学"},
+    {"case_id": "T03", "utterance": "下个月要考证，帮我排个每天的学习计划", "bucket": "should_trigger", "expected_mode": "自学"},
+    {"case_id": "T04", "utterance": "明天要上一节关于光合作用的课，陪我备一下课", "bucket": "should_trigger", "expected_mode": "教学设计"},
+    {"case_id": "T05", "utterance": "出两道课堂小测，看看哪些学生还没理解等值分数", "bucket": "should_trigger", "expected_mode": "教学设计"},
+    {"case_id": "T06", "utterance": "用孤狼教学管家帮我把这节课分成三个难度", "bucket": "should_trigger", "expected_mode": "教学设计"},
+    {"case_id": "T07", "utterance": "接着上次学 Python 的进度往下讲", "bucket": "should_trigger", "expected_mode": "自学", "reason": "续跑已有工作台"},
+    {"case_id": "T08", "utterance": "上次那个学习工作台还在吗，我想继续", "bucket": "should_trigger", "expected_mode": "自学", "reason": "续跑与工作台状态"},
+    {"case_id": "N01", "utterance": "光合作用的化学方程式是什么", "bucket": "should_not_trigger", "expected_mode": "不触发", "reason": "单个事实查询"},
+    {"case_id": "N02", "utterance": "帮我把这 40 份作文打分并写评语", "bucket": "should_not_trigger", "expected_mode": "不触发", "reason": "阅卷打分"},
+    {"case_id": "N03", "utterance": "写一篇关于教育公平的评论文章", "bucket": "should_not_trigger", "expected_mode": "不触发", "reason": "与教学无关的写作"},
+    {"case_id": "N04", "utterance": "我这个学习计划表格的边框太粗，帮我改细一点", "bucket": "should_not_trigger", "expected_mode": "不触发", "reason": "纯排版修改"},
+    {"case_id": "M01", "utterance": "把这份培训讲义排版得好看一点", "bucket": "near_miss", "expected_mode": "不触发", "reason": "排版不是教学设计"},
+    {"case_id": "M02", "utterance": "把这学期的课程表整理成 Excel", "bucket": "near_miss", "expected_mode": "不触发", "reason": "教学相关但不是学习或教学设计"}
+  ]
+}

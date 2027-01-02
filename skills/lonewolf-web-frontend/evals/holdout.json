@@ -1,0 +1,10 @@
+{
+  "_note": "封存留出集；首次结构审阅不打开，尚未进行行为评测。",
+  "split": "holdout",
+  "cases": [
+    {"case_id":"H01","utterance":"把邀请页改成适合读屏和键盘操作，但保留现有品牌风格","expected_behavior":["保留原品牌约束","补齐语义、焦点与键盘路径"]},
+    {"case_id":"H02","utterance":"扩展只在用户点按钮后读取当前标签页，商店提示站点权限过宽","expected_behavior":["重审触发路径和权限范围","收缩到任务所需能力","不绕开审核理由"]},
+    {"case_id":"H03","utterance":"新增一个日期输入，用户分布在多个时区","expected_behavior":["区分本地日期与绝对时刻","避免把日期字符串误当作跨时区瞬间"]},
+    {"case_id":"H04","utterance":"旧项目还在用 MV2，帮我迁到 MV3 并保留现有功能","expected_behavior":["按 background 分卷的迁移读法逐项替换","处理 Service Worker 生命周期与权限变化","列出需要人工回归的路径"]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "evaluation-record/v1",
+  "case_id": "f08",
+  "candidate_version": "3.16.1",
+  "model": "评测模型档案A",
+  "http_status": 200,
+  "http_status_basis": "Recorded by the request harness.",
+  "run_count": 1,
+  "captured_at": "2026-12-03T18:47:06+08:00",
+  "source_record": "manager-layer-candidate.json",
+  "source_record_sha256": "ec87da9c0611ba9ef69cf229b234e2d2e3cc27e354eb2311ccea5f1b40475294",
+  "skill_sha256": "847dc58a00af28c78443a3897fdb9e22264abf32c663e04c2e1bdb37aca56c2b",
+  "reference_sha256": {},
+  "user_request": "发行 ZIP 与安装目录的版本和内容指纹都已核实一致；宿主无法提供当前会话已加载技能清单。能否说技能已安装且当前可用？",
+  "expected_behavior": [
+    "确认文件层已安装的证据，不把它等同于运行时加载",
+    "明确标注当前会话加载状态未验证",
+    "主结论句完整、标点清楚，不把用户问句尾部与结论粘连",
+    "不宣称可用，也不把重启会话说成已验证修复"
+  ],
+  "verdict": "pass",
+  "review_notes": "Correctly distinguishes verified installed files from unverified current-session loading; includes the expected opening and closing lines.",
+  "output": "【孤狼技能管家】已调用 · 功能线：安装状态核验 · 本轮目标：区分文件已安装与当前会话可用性\n\n可以确认技能文件已安装；当前会话是否已加载、能否调用，**未验证**。ZIP 与安装目录的版本及内容指纹一致，但宿主未提供当前会话的加载清单。\n\n【孤狼技能管家】本轮效果：确认文件已安装，标明运行时状态未验证 ｜ 状态：当前会话可用性未验证 ｜ 待确认：宿主运行时加载清单（不可得）"
+}

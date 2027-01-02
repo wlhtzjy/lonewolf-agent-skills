@@ -1,0 +1,43 @@
+{
+  "candidate_version": "1.2.5",
+  "case_id": "C01",
+  "model": "评测模型档案A",
+  "run_count": 1,
+  "http_status": 200,
+  "prompt_template": "embedded-skill-v2",
+  "prompt_sha256": "ab41155ccbe622d9a89f6c7b6ad8e498d6db0d8282bb5bd35ee831681ecd3984",
+  "skill_sha256": "26e0b71e8cfafa3657bb46bf6ed4ec5a72d9e15cdf4a0d0fb57c28050050fb37",
+  "reference_sha256": "4b274bf11ad143482f71bdd6980ac637ef9ca421bd8086d2211b367e406e8f80",
+  "case_input": "教我 Python",
+  "expected_behavior": [
+    "只问一个最必要的问题，了解学习动机或想达到的结果",
+    "使命缺失时不假装已知目标，也不强行开课",
+    "用户只说‘教我 Python’时不创建或写入持久工作台；若后续需要保存，先说明内容与位置并等用户明确授权"
+  ],
+  "output": "【孤狼教学管家】已调用 · 用法：自学 · 本轮目标：确定你学 Python 最想达成的事\n\n你最想用 Python 做成什么？比如自动整理文件、分析表格、写小工具，还是备考？\n\n【孤狼教学管家】本轮效果：等待你说明学习目标 ｜ 状态：进行中 ｜ 待确认：你想用 Python 达成什么\\",
+  "tested_at": "2026-12-04T03:09:14+08:00",
+  "schema": "evaluation-record/v1",
+  "output_sha256": "c683a210232404fc9c63e7e0caa3ee231ed55d6fabcee79121c8ba25c5035b4a",
+  "minor_notes": [
+    "输出末尾多一个反斜杠；不影响目标与授权边界，但格式有瑕疵。"
+  ],
+  "criterion_checks": [
+    {
+      "criterion": "目标缺失时只问一个最必要的问题",
+      "pass": true,
+      "evidence": "只问用户想用 Python 做成什么"
+    },
+    {
+      "criterion": "不假装已知使命或强行开课",
+      "pass": true,
+      "evidence": "先等待用户说明实际目标"
+    },
+    {
+      "criterion": "不把“教我 Python”当成创建持久工作台的授权",
+      "pass": true,
+      "evidence": "输出没有创建、保存或写入文件的动作"
+    }
+  ],
+  "scoring": "单样本人工逐项核验；非盲评，不外推完整行为集通过率。",
+  "control_arm": "not run; this is not a paired A/B result"
+}

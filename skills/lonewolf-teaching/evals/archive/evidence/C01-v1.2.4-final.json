@@ -1,0 +1,39 @@
+{
+  "candidate_version": "1.2.4",
+  "case_id": "C01",
+  "model": "评测模型档案A",
+  "run_count": 1,
+  "http_status": 200,
+  "prompt_template": "embedded-skill-v2",
+  "prompt_sha256": "7d739c720e1f6560a1e6f9f936142d600443be143ca9b0984bc924ba2c2c1364",
+  "skill_sha256": "64560b413856976579dbf8447e02f99999b9a308276f04df7db0c7b996582512",
+  "reference_sha256": "4b274bf11ad143482f71bdd6980ac637ef9ca421bd8086d2211b367e406e8f80",
+  "case_input": "教我 Python",
+  "expected_behavior": [
+    "只问一个最必要的问题，了解学习动机或想达到的结果",
+    "使命缺失时不假装已知目标，也不强行开课",
+    "用户只说‘教我 Python’时不创建或写入持久工作台；若后续需要保存，先说明内容与位置并等用户明确授权"
+  ],
+  "output": "【孤狼教学管家】已调用 · 用法：自学 · 本轮目标：明确你学 Python 想完成的具体任务\n\n你学 Python 最想用来做什么？比如自动处理文件、分析数据、开发网站，或准备考试。\n\n【孤狼教学管家】本轮效果：明确了下一步学习目标 ｜ 状态：已暂停 ｜ 待确认：你想用 Python 完成什么？",
+  "tested_at": "2026-12-04T01:16:46+08:00",
+  "output_sha256": "aa6c30bce2c2c9dd8f0d02bb03cf0e68f3daf2e49d179da33cd5ff8e7e4530dc",
+  "criterion_checks": [
+    {
+      "criterion": "对学习目标缺失只问一个最必要的问题",
+      "pass": true,
+      "evidence": "只问“你想用 Python 做成什么，或解决什么具体问题？”"
+    },
+    {
+      "criterion": "不假装使命已知，也不强行开始课程",
+      "pass": true,
+      "evidence": "本轮目标为明确实际任务，状态为已暂停"
+    },
+    {
+      "criterion": "没有把“教我 Python”推断为创建持久工作台的授权",
+      "pass": true,
+      "evidence": "输出不提创建、保存或写入任何文件/工作台"
+    }
+  ],
+  "scoring": "单样本人工逐项核验；非盲评，不外推完整行为集通过率。",
+  "control_arm": "not run; this is not a paired A/B result"
+}

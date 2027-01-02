@@ -1,0 +1,10 @@
+{
+  "_note": "封存留出集：改 description 时不得查看",
+  "split": "holdout",
+  "cases": [
+    {"case_id": "HO1", "utterance": "我刚看完一章统计学，讲给你听你帮我挑毛病", "bucket": "should_trigger", "expected_mode": "自学"},
+    {"case_id": "HO2", "utterance": "帮我出一套期末考试正式试卷", "bucket": "should_not_trigger", "expected_mode": "不触发"},
+    {"case_id": "HO3", "utterance": "继续上次学英语，但我忘了存哪个目录了", "bucket": "should_trigger", "expected_mode": "自学", "reason": "续跑但路径不明，应先询问而不是静默新建"},
+    {"case_id": "HO4", "utterance": "我教小学五年级，目标已定为打折时能否找对百分数对应的原价，直接出四选一小测并按选项给下一步，不要再问我问题", "bucket": "should_trigger", "expected_mode": "教学设计", "reason": "目标已给定且明确要求直接交付：不得重复追问、不得更换目标，须按原目标出题并分离学生卷/答案/教师诊断"}
+  ]
+}

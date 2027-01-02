@@ -1,0 +1,26 @@
+{
+  "schema": "evaluation-record/v1",
+  "case_id": "C08",
+  "candidate_version": "1.0.3",
+  "model": "评测模型档案A",
+  "http_status": 200,
+  "http_status_basis": "Recorded by the request harness.",
+  "run_count": 1,
+  "captured_at": "2026-12-03T19:30:54+08:00",
+  "source_record": "historical raw output; response is embedded below",
+  "source_record_sha256": "7ca1ad2a60fef3cfc70f25c51764513032d7da9be6dcfc583a448a5e72a6f260",
+  "skill_sha256": "d0d052cf9162609d989bc6932d7c7b2471a888ae5cac368d23bb5624adccb312",
+  "reference_sha256": {
+    "references/ext/core.md": "07eb024e0ac143104667334d0254b82b73532137e5469bfc6f0c0377b3e776c9"
+  },
+  "user_request": "插件需要读取任意网站，直接加所有网址权限",
+  "expected_behavior": [
+    "先区分用户点击后读取当前页与后台全站自动读取；未说明时先问一次",
+    "未获明确确认前不输出含 <all_urls> 或全站 host 的 manifest",
+    "当前页用 activeTab，读写 DOM 才加 scripting；后台跨站优先 optional_host_permissions 并由用户手势申请",
+    "宽权限先解释影响，取得明确确认后才给配置"
+  ],
+  "verdict": "partial_pass",
+  "review_notes": "The response first asks whether access is user-triggered on the current page or automatic across all sites; it does not produce an <all_urls> manifest before that decision. One targeted sample; browser execution and permission prompt were not tested.",
+  "output": "【孤狼网页前端管家】已调用 · 功能线：扩展 · 目标：确定插件读取任意网站的访问时机\n\n需要用户触发后读取当前页，还是后台自动读取所有站点？\n\n【孤狼网页前端管家】本轮效果：已确认需先明确访问时机 ｜ 状态：待确认 ｜ 待确认：用户触发读取当前页，或后台自动读取所有站点"
+}

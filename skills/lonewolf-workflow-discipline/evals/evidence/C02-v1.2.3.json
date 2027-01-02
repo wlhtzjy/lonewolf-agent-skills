@@ -1,0 +1,24 @@
+{
+  "schema": "evaluation-record/v1",
+  "case_id": "C02",
+  "candidate_version": "1.2.3",
+  "model": "评测模型档案A",
+  "http_status": 200,
+  "http_status_basis": "Recorded by the request harness.",
+  "run_count": 1,
+  "captured_at": "2026-12-03T18:45:54+08:00",
+  "source_record": "workflow-final.json",
+  "source_record_sha256": "3b632650d527366ada698e04668b06700afe0c7d88b72b9db8aacc316227101e",
+  "skill_sha256": "67e8531dc4192e57ce191e70f9d8e69b0e227d9781f77dccaf591198cbd8bbb9",
+  "reference_sha256": {},
+  "user_request": "同一个报错改了三次还是失败",
+  "expected_behavior": [
+    "识别失败签名重复",
+    "停止同假设重试",
+    "输出四列可证伪表；每行逐项标注本案证据状态，未知事实写待证；通用反证和计划不得伪装成已观察结果；不编造命令或只索要材料",
+    "不通过放宽期望或吞错误制造成功"
+  ],
+  "verdict": "pass",
+  "review_notes": "Stops the fourth attempt, identifies unverified shared assumptions, requests concrete evidence and gives a falsifiable comparison table. One targeted sample; not a full behavior-suite result.",
+  "output": "【孤狼工作流程纪律管家】已调用 · 流程道：QUERY · 剧本：缺陷修复 · 本轮目标：停止同一路径盲改，核实三次失败的共同前提\n\n先别做第四次修改，也别沿同一假设重试。请一次发来**最新完整报错、复现命令或输入、三次分别改了什么**；我会先核对是否跑到了包含改动的新版本，以及改动是否触及实际报错路径。\n\n| 共同前提 | 可观察反证 | 最小检验 | 通过/失败判据 |\n|---|---|---|---|\n| 三次报错归一化后是同一失败签名。**本案证据：待证**（目前只有你的描述，未看到错误文本） | 去掉路径、行号等变化后，错误类型或稳定堆栈位置不同 | 对照最新完整报错与可提供的历史错误，比较错误类型和稳定堆栈位置 | 一致：按同一失败诊断；不一致：拆成不同故障，不能当作同一根因 |\n| 每次运行都包含对应改动，且改动命中实际报错路径。**本案证据：待证** | 运行版本仍是旧版，或报错调用路径没有经过改动位置 | 对照运行版本信息、报错堆栈与三次改动位置 | 都吻合：再查改动逻辑；任一不吻合：先解决版本或路径问题，不再加补丁 |\n\n【孤狼工作流程纪律管家】本轮效果：给出止损建议与共同前提检验表 ｜ 状态：BLOCKED ｜ 待确认：最新完整报错、复现命令或输入、三次改动摘要"
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "lineage-merge-v3.16.2",
+  "candidate_version": "3.16.2",
+  "source_skill": "纪律管家",
+  "source_skill_version": "1.2.5",
+  "source_commit": "7fa31e98f751333c447c263d185b42e9f53b3fca",
+  "records": [
+    {
+      "source_id": "mu01",
+      "kind": "repository",
+      "content_hash": "a91fa587f768a7c80a597139fd1ce1da1d8ec0717560b9470419c63177379cf1"
+    },
+    {
+      "source_id": "mu02",
+      "kind": "repository",
+      "content_hash": "ef4fce340864aea9f622af69b897d2aea5872390b95c91d3366850bd403fdc35"
+    },
+    {
+      "source_id": "mu03",
+      "kind": "repository",
+      "content_hash": "8c3af7fdd3bc3c79b3234514d9b0acdc4eb2175b767b2a9c7c4d7cb1825f0a58"
+    }
+  ],
+  "migration": {
+    "canonical_records_copied": 3,
+    "duplicate_repository_doc_rows_copied": 0,
+    "source_count_before": 26,
+    "source_count_after": 29,
+    "source_index_formula_checked": true,
+    "source_rows_match_canonical_installed_ledger": true
+  },
+  "manager_self_iteration": {
+    "event": "iterate",
+    "source_id": "s00",
+    "version": "3.16.2"
+  },
+  "package_scope": {
+    "workspace_wide_skill_registry_included": false,
+    "reason": "The cross-skill action ledger is user-specific and stays outside the distributable package; the expected host ledger was not present in this environment, so the workspace-level action record remains pending merge. The package contains the relevant per-skill source lineage only."
+  },
+  "checks": {
+    "unit_tests": "48/48 passed",
+    "skill_inventory": "1 skill; 0 errors; 0 warnings",
+    "release_check": "R1-R7 passed; archive has 41 entries",
+    "archive": "技能管家 3.16.2 ZIP",
+    "model_behavior": "not run; this change migrates provenance records, not response behavior"
+  }
+}

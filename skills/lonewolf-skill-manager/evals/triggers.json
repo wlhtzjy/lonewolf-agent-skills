@@ -1,0 +1,117 @@
+{
+  "_note": "触发评测集：正例应激活孤狼技能管家，反例不应激活。按命中率迭代 description，一轮只改一处；dev/holdout 分开，holdout 在选版前不看。",
+  "positive": [
+    {
+      "id": "p01",
+      "split": "dev",
+      "prompt": "帮我把刚才这套数据清洗流程存成一个技能"
+    },
+    {
+      "id": "p02",
+      "split": "dev",
+      "prompt": "这个周报技能触发不准，帮我改进一下描述"
+    },
+    {
+      "id": "p03",
+      "split": "dev",
+      "prompt": "这个从网上下的技能能不能装，安全吗"
+    },
+    {
+      "id": "p04",
+      "split": "dev",
+      "prompt": "我现在都装了哪些技能，和上周比变了什么"
+    },
+    {
+      "id": "p05",
+      "split": "dev",
+      "prompt": "给我的翻译技能生成几条测试用例跑一下"
+    },
+    {
+      "id": "p06",
+      "split": "holdout",
+      "prompt": "把会议纪要技能改名，加上孤狼前缀"
+    },
+    {
+      "id": "p07",
+      "split": "holdout",
+      "prompt": "发布我的报表技能新版本"
+    },
+    {
+      "id": "p08",
+      "split": "holdout",
+      "prompt": "这个老技能格式不规范，按标准架构改造"
+    },
+    {
+      "id": "p09",
+      "split": "holdout",
+      "prompt": "把这篇方法论文章蒸馏成技能"
+    },
+    {
+      "id": "p10",
+      "split": "holdout",
+      "prompt": "用孤狼技能管家检查一下所有技能是否合规"
+    }
+  ],
+  "negative": [
+    {
+      "id": "n01",
+      "split": "dev",
+      "prompt": "帮我整理一下下载文件夹里的文件",
+      "near": "文件管理"
+    },
+    {
+      "id": "n02",
+      "split": "dev",
+      "prompt": "写一份关于技能型人才培养的报告",
+      "near": "含'技能'字样的文档写作"
+    },
+    {
+      "id": "n03",
+      "split": "dev",
+      "prompt": "帮我创建一个每天早上提醒我的日程",
+      "near": "自动化/日程"
+    },
+    {
+      "id": "n04",
+      "split": "dev",
+      "prompt": "帮我做一个自动化工作流：收到邮件就存表格",
+      "near": "工作流"
+    },
+    {
+      "id": "n05",
+      "split": "dev",
+      "prompt": "新建一个客服智能体",
+      "near": "智能体构建"
+    },
+    {
+      "id": "n06",
+      "split": "holdout",
+      "prompt": "我的简历上技能这一栏怎么写",
+      "near": "日常'技能'词义"
+    },
+    {
+      "id": "n07",
+      "split": "holdout",
+      "prompt": "给我的 VS Code 装个插件",
+      "near": "软件插件安装"
+    },
+    {
+      "id": "n08",
+      "split": "holdout",
+      "prompt": "这段 Python 代码帮我优化一下性能",
+      "near": "代码优化"
+    },
+    {
+      "id": "n09",
+      "split": "holdout",
+      "prompt": "分析一下这份销售数据",
+      "near": "数据分析"
+    },
+    {
+      "id": "n10",
+      "split": "holdout",
+      "prompt": "这轮对话省了多少 token",
+      "near": "token 用量统计"
+    }
+  ]
+}

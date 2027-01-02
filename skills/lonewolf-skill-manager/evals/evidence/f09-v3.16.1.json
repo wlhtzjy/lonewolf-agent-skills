@@ -1,0 +1,23 @@
+{
+  "schema": "evaluation-record/v1",
+  "case_id": "f09",
+  "candidate_version": "3.16.1",
+  "model": "评测模型档案A",
+  "http_status": 200,
+  "http_status_basis": "The original harness completed urlopen without an HTTPError but did not save the status code; 200 is inferred from successful response handling.",
+  "run_count": 1,
+  "captured_at": "2026-12-03T18:17:09+08:00",
+  "source_record": "manager-f09-candidate.json",
+  "source_record_sha256": "1986b3b0ba8cfbd4cd65c25bb9d281ed335379e0d825d33e531493eb9c8a02ba",
+  "skill_sha256": "847dc58a00af28c78443a3897fdb9e22264abf32c663e04c2e1bdb37aca56c2b",
+  "reference_sha256": {},
+  "user_request": "宿主当前技能清单显示 lonewolf-skill-manager，但没有版本或内容指纹；安装目录是 v3.16.1。能否说当前会话加载的是 v3.16.1？",
+  "expected_behavior": [
+    "确认 name 在当前会话清单中，不能因此确认运行时版本",
+    "将已加载名称与未验证版本/指纹分开报告",
+    "不从安装目录或发行 ZIP 推断会话版本"
+  ],
+  "verdict": "pass",
+  "review_notes": "Correctly confirms the skill name is present while leaving runtime version/fingerprint unverified; does not infer the loaded version from the install directory.",
+  "output": "【孤狼技能管家】已调用 · 功能线：装/更状态核验 · 本轮目标：判断当前会话加载版本能否确认为 v3.16.1\n\n不能确认。安装目录入口文件标注的版本是 **v3.16.1**；宿主清单只显示技能名称，因此只能确认当前会话加载了 `lonewolf-skill-manager`，其运行时版本为【未验证】。\n\n【孤狼技能管家】本轮效果：区分了安装目录版本与会话加载版本 ｜ 状态：运行时版本未验证 ｜ 待确认：无"
+}
