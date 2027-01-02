@@ -1,0 +1,19 @@
+name: unpack-skills
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p skills
+          for z in lonewolf-*.zip; do unzip -o -q "$z" -d skills/; done
+          ls skills
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add skills
+          git commit -m "Unpack skills as folders for directory indexing" || echo nothing
+          git push
